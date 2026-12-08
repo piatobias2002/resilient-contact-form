@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact</title>
+<form id="contact" novalidate>
+  <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+  <label>Name <input name="name" required></label>
+  <label>Email <input name="email" type="email" required></label>
+  <label>Message <textarea name="message" required></textarea></label>
+  <button type="submit">Send message</button>
+  <p data-msg hidden aria-live="polite"></p>
+</form>
+<script type="module">
+  import { mountContactForm } from './src/form.js';
+  mountContactForm(document.getElementById('contact'), { projectId: 'your-firebase-project-id', apiKey: 'your-web-api-key',
+    scriptUrl: 'https://script.google.com/macros/s/your-deployment-id/exec', fallbackEmail: 'hello@example.com' });
+</script>
